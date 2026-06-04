@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>荣耀盾 - 游戏担保工作室 | 王者荣耀交易担保专家</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a14;
+            --bg-card: #12122a;
+            --bg-section: #0d0d1f;
+            --gold: #d4a853;
+            --gold-light: #f0d078;
+            --gold-dark: #b8860b;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --text: #e0e0e0;
+            --text-muted: #a0a0b8;
+            --border: #2a2a45;
+            --border-gold: rgba(212, 168, 83, 0.3);
+            --white: #ffffff;
+            --shadow-gold: 0 0 30px rgba(212, 168, 83, 0.25);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-title: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============ 背景粒子效果 ============ */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        /* ============ 导航栏 ============ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 20, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            font-family: var(--font-title);
+        }
+        .navbar-logo .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            font-weight: 900;
+            box-shadow: var(--shadow-gold);
+            position: relative;
+        }
+        .navbar-logo .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--gold), transparent, var(--gold)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        .navbar-logo span {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #c8c8d8;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-light);
+            background: rgba(212, 168, 83, 0.08);
+        }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold)) !important;
+            color: #1a1a2e !important;
+            font-weight: 700 !important;
+            padding: 10px 22px !important;
+            border-radius: 25px !important;
+            box-shadow: 0 4px 20px rgba(212, 168, 83, 0.35);
+            letter-spacing: 1px !important;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(212, 168, 83, 0.5) !important;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+            color: #1a1a2e !important;
+        }
+        /* 汉堡菜单 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 4px;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--gold-light);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* ============ 主视觉区 Hero ============ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            background: radial-gradient(ellipse at center, rgba(212, 168, 83, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse at 30% 20%, rgba(192, 57, 43, 0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(212, 168, 83, 0.05) 0%, transparent 50%),
+                var(--bg-dark);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(ellipse, rgba(212, 168, 83, 0.04) 0%, transparent 70%);
+            animation: heroGlow 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes heroGlow {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(4%, -3%) scale(1.15);
+            }
+            66% {
+                transform: translate(-2%, 2%) scale(0.95);
+            }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 168, 83, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 900;
+            font-family: var(--font-title);
+            line-height: 1.25;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.8s ease-out 0.15s both;
+        }
+        .hero h1 .gold-text {
+            background: linear-gradient(135deg, #f0d078, #d4a853, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline;
+        }
+        .hero h1 .white-text {
+            color: #ffffff;
+            display: inline;
+        }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: #b0b0c8;
+            margin-bottom: 36px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.45s both;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            letter-spacing: 1px;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a853, #b8860b);
+            color: #1a1a2e;
+            box-shadow: 0 6px 28px rgba(212, 168, 83, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 36px rgba(212, 168, 83, 0.55);
+            background: linear-gradient(135deg, #f0d078, #d4a853);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-light);
+            border: 2px solid var(--border-gold);
+        }
+        .btn-outline:hover {
+            background: rgba(212, 168, 83, 0.08);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat .stat-number {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--gold-light);
+            font-family: var(--font-title);
+            letter-spacing: 1px;
+        }
+        .hero-stat .stat-label {
+            font-size: 0.85rem;
+            color: #8888a0;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ============ 通用区块 ============ */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 24px;
+        }
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-tag {
+            display: inline-block;
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 900;
+            font-family: var(--font-title);
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        .section-title .gold {
+            color: var(--gold-light);
+        }
+        .section-desc {
+            color: #9090a8;
+            font-size: 1rem;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ============ 服务优势卡片 ============ */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .advantage-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            border-radius: 0 0 4px 4px;
+            transition: var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-gold);
+            box-shadow: var(--shadow-card), var(--shadow-gold);
+        }
+        .advantage-card:hover::before {
+            width: 100px;
+        }
+        .advantage-icon {
+            font-size: 3rem;
+            margin-bottom: 18px;
+            display: block;
+            transition: var(--transition);
+        }
+        .advantage-card:hover .advantage-icon {
+            transform: scale(1.15);
+        }
+        .advantage-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .advantage-card p {
+            color: #9090a8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ============ 担保流程 ============ */
+        .process-steps {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+            z-index: 0;
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .process-steps::before {
+                display: block;
+            }
+        }
+        .process-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            flex: 1 1 160px;
+            min-width: 150px;
+            max-width: 200px;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+        .process-step:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-4px);
+        }
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #1a1a2e;
+            font-weight: 900;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.3);
+            font-family: var(--font-title);
+        }
+        .process-step h4 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .process-step p {
+            color: #8888a0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* ============ 游戏支持 ============ */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 16px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+            position: relative;
+        }
+        .game-card.featured {
+            border-color: var(--border-gold);
+            background: linear-gradient(180deg, rgba(212, 168, 83, 0.06) 0%, var(--bg-card) 60%);
+            box-shadow: var(--shadow-gold);
+        }
+        .game-card.featured::after {
+            content: '热门';
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-gold);
+            box-shadow: var(--shadow-card);
+        }
+        .game-card .game-icon {
+            font-size: 3.5rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .game-card h4 {
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .game-card .game-tag {
+            font-size: 0.78rem;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+        }
+
+        /* ============ 套餐价格 ============ */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+        }
+        .pricing-card.popular {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+            transform: scale(1.03);
+            background: linear-gradient(180deg, rgba(212, 168, 83, 0.08) 0%, var(--bg-card) 50%);
+        }
+        .pricing-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-card);
+        }
+        .pricing-card.popular:hover {
+            transform: scale(1.03) translateY(-6px);
+        }
+        .pricing-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .pricing-card h4 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .pricing-price {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--gold-light);
+            font-family: var(--font-title);
+            letter-spacing: 1px;
+            margin: 16px 0;
+        }
+        .pricing-price small {
+            font-size: 1rem;
+            color: #888;
+            font-weight: 400;
+        }
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+            padding: 0;
+        }
+        .pricing-features li {
+            padding: 8px 0;
+            color: #b0b0c8;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        /* ============ 信誉展示 / 统计 ============ */
+        .trust-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            text-align: center;
+        }
+        .trust-stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 20px;
+            transition: var(--transition);
+        }
+        .trust-stat-item:hover {
+            border-color: var(--border-gold);
+            box-shadow: var(--shadow-gold);
+        }
+        .trust-stat-item .count {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold-light);
+            font-family: var(--font-title);
+            letter-spacing: 2px;
+        }
+        .trust-stat-item .label {
+            color: #9090a8;
+            margin-top: 8px;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* ============ FAQ ============ */
+        .faq-list {
+            max-width: 750px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .faq-item:hover {
+            border-color: var(--border-gold);
+        }
+        .faq-item.open {
+            border-color: var(--border-gold);
+            box-shadow: var(--shadow-gold);
+        }
+        .faq-question {
+            padding: 18px 22px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .faq-question .arrow {
+            font-size: 1.2rem;
+            transition: var(--transition);
+            color: var(--gold-light);
+            flex-shrink: 0;
+        }
+        .faq-item.open .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            color: #a0a0b8;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            padding: 0 22px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding: 0 22px 18px;
+        }
+
+        /* ============ 联系区 ============ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .contact-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-4px);
+        }
+        .contact-card .contact-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .contact-card h4 {
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .contact-card p {
+            color: #9090a8;
+            font-size: 0.9rem;
+        }
+        .contact-card .highlight {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* ============ 页脚 ============ */
+        .footer {
+            background: var(--bg-section);
+            border-top: 1px solid var(--border);
+            padding: 40px 24px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .footer p {
+            color: #707088;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .footer .gold {
+            color: var(--gold-light);
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: rgba(10, 10, 20, 0.97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 100px 30px 40px;
+                gap: 10px;
+                transition: right 0.4s ease;
+                border-left: 1px solid var(--border);
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1.1rem;
+                padding: 12px 16px;
+                display: block;
+                text-align: center;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-stats {
+                gap: 20px;
+            }
+            .hero-stat .stat-number {
+                font-size: 1.8rem;
+            }
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            .pricing-card.popular:hover {
+                transform: translateY(-6px);
+            }
+            .process-steps {
+                gap: 14px;
+            }
+            .process-step {
+                max-width: 100%;
+                flex: 1 1 130px;
+                min-width: 120px;
+                padding: 20px 12px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.9rem;
+            }
+            .section {
+                padding: 50px 16px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .advantage-card {
+                padding: 20px 14px;
+            }
+            .advantage-card h3 {
+                font-size: 1rem;
+            }
+            .games-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            .process-step {
+                max-width: 280px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景粒子 -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="navbar-logo">
+                <div class="logo-icon">盾</div>
+                <span>荣耀盾</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#advantages">服务优势</a></li>
+                <li><a href="#process">担保流程</a></li>
+                <li><a href="#pricing">套餐价格</a></li>
+                <li><a href="#faq">常见问题</a></li>
+                <li><a href="#contact" class="nav-cta">立即咨询</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主视觉区 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🏆 5年专业游戏担保品牌</div>
+            <h1>
+                <span class="white-text">游戏交易</span>
+                <span class="gold-text">安全护航</span><br>
+                <span class="white-text">让每一笔交易都</span>
+                <span class="gold-text">零风险</span>
+            </h1>
+            <p class="hero-subtitle">
+                专注王者荣耀、和平精英等热门游戏担保交易<br>
+                账号买卖 · 代练担保 · 皮肤赠送 · 点券交易 —— 全方位保障您的资金安全
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">🔒 立即发起担保</a>
+                <a href="#process" class="btn btn-outline">📋 了解担保流程</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="stat-number" data-count="12800">0</div>
+                    <div class="stat-label">累计担保订单</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-number" data-count="99">0</div>
+                    <div class="stat-label">% 安全率</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-number" data-count="3500">0</div>
+                    <div class="stat-label">满意客户</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务优势 -->
+    <section class="section" id="advantages">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">WHY CHOOSE US</div>
+                <h2 class="section-title">为什么选择 <span class="gold">荣耀盾</span>？</h2>
+                <p class="section-desc">我们用专业与诚信，为每一笔游戏交易保驾护航</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <span class="advantage-icon">🛡️</span>
+                    <h3>资金托管保障</h3>
+                    <p>买家付款由我方先行托管，确认交易完成后再放款给卖家，杜绝诈骗风险</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="advantage-icon">⚡</span>
+                    <h3>极速响应处理</h3>
+                    <p>7×24小时在线客服，平均5分钟内响应，紧急订单优先处理，不耽误您的游戏时间</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="advantage-icon">🎯</span>
+                    <h3>专业游戏团队</h3>
+                    <p>核心成员均为王者荣耀资深玩家，熟悉游戏内各种交易场景与风险点，精准把控</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="advantage-icon">💎</span>
+                    <h3>信誉口碑积累</h3>
+                    <p>5年行业经验，超12800笔成功担保订单，客户好评率99%以上，口碑见证实力</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 担保流程 -->
+    <section class="section" id="process" style="background: var(--bg-section);">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">HOW IT WORKS</div>
+                <h2 class="section-title">担保流程 · <span class="gold">简单5步</span></h2>
+                <p class="section-desc">清晰透明的流程，让您安心完成每一笔交易</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>提交申请</h4>
+                    <p>买卖双方通过微信/QQ联系我们，提交交易详情与需求</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>审核评估</h4>
+                    <p>我们核实双方身份及交易内容，评估风险并给出担保方案</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>资金托管</h4>
+                    <p>买家将款项转入我方托管账户，我们确认收款后通知卖家发货</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>确认交付</h4>
+                    <p>买家确认收到商品/服务无误后，我方将款项转付给卖家</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h4>交易完成</h4>
+                    <p>双方互评，交易档案存档，后续如有问题持续提供售后支持</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏支持 -->
+    <section class="section" id="games">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">SUPPORTED GAMES</div>
+                <h2 class="section-title">支持游戏 · <span class="gold">全面覆盖</span></h2>
+                <p class="section-desc">以王者荣耀为核心，覆盖多款热门手游与端游</p>
+            </div>
+            <div class="games-grid">
+                <div class="game-card featured">
+                    <span class="game-icon">👑</span>
+                    <h4>王者荣耀</h4>
+                    <span class="game-tag">核心业务</span>
+                </div>
+                <div class="game-card">
+                    <span class="game-icon">🔫</span>
+                    <h4>和平精英</h4>
+                    <span class="game-tag">热门支持</span>
+                </div>
+                <div class="game-card">
+                    <span class="game-icon">⚔️</span>
+                    <h4>英雄联盟手游</h4>
+                    <span class="game-tag">热门支持</span>
+                </div>
+                <div class="game-card">
+                    <span class="game-icon">🌍</span>
+                    <h4>原神</h4>
+                    <span class="game-tag">账号交易</span>
+                </div>
+                <div class="game-card">
+                    <span class="game-icon">🎮</span>
+                    <h4>崩坏：星穹铁道</h4>
+                    <span class="game-tag">账号交易</span>
+                </div>
+                <div class="game-card">
+                    <span class="game-icon">🔥</span>
+                    <h4>更多游戏</h4>
+                    <span class="game-tag">持续扩展中</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 套餐价格 -->
+    <section class="section" id="pricing" style="background: var(--bg-section);">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">PRICING</div>
+                <h2 class="section-title">担保套餐 · <span class="gold">透明定价</span></h2>
+                <p class="section-desc">按交易金额比例收费，无隐藏费用，大额交易更优惠</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>🔹 基础担保</h4>
+                    <div class="pricing-price">3%<small> / 笔</small></div>
+                    <ul class="pricing-features">
+                        <li>适用交易金额 ≤ 500元</li>
+                        <li>资金托管保障</li>
+                        <li>基础身份核实</li>
+                        <li>微信客服支持</li>
+                        <li>交易记录存档</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">选择套餐</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">🔥 最受欢迎</div>
+                    <h4>🔸 标准担保</h4>
+                    <div class="pricing-price">2%<small> / 笔</small></div>
+                    <ul class="pricing-features">
+                        <li>适用交易金额 500-5000元</li>
+                        <li>资金托管 + 急速放款</li>
+                        <li>深度身份验证</li>
+                        <li>专属客服1对1服务</li>
+                        <li>交易纠纷仲裁协助</li>
+                        <li>优先处理通道</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">选择套餐</a>
+                </div>
+                <div class="pricing-card">
+                    <h4>💎 尊享担保</h4>
+                    <div class="pricing-price">1%<small> / 笔</small></div>
+                    <ul class="pricing-features">
+                        <li>适用交易金额 ≥ 5000元</li>
+                        <li>全部标准担保权益</li>
+                        <li>VIP专属经理对接</li>
+                        <li>全程录音录像存证</li>
+                        <li>法律顾问支持</li>
+                        <li>售后延保30天</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">选择套餐</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 信誉展示 -->
+    <section class="section" id="trust">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">TRUST & CREDIBILITY</div>
+                <h2 class="section-title">数据见证 · <span class="gold">值得信赖</span></h2>
+            </div>
+            <div class="trust-stats">
+                <div class="trust-stat-item">
+                    <div class="count" data-count="5">0</div>
+                    <div class="label">年行业经验</div>
+                </div>
+                <div class="trust-stat-item">
+                    <div class="count" data-count="12800">0</div>
+                    <div class="label">累计担保订单</div>
+                </div>
+                <div class="trust-stat-item">
+                    <div class="count" data-count="99.7">0</div>
+                    <div class="label">% 客户好评率</div>
+                </div>
+                <div class="trust-stat-item">
+                    <div class="count" data-count="0">0</div>
+                    <div class="label">纠纷仲裁案件</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="section" id="faq" style="background: var(--bg-section);">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">FAQ</div>
+                <h2 class="section-title">常见问题 · <span class="gold">快速解答</span></h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        担保交易安全吗？资金如何保障？
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        绝对安全。买家资金先转入我方托管账户，在您确认收到商品/服务无误之前，卖家无法接触到款项。我们作为中立第三方，确保双方权益。5年来零资金安全事故记录。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        王者荣耀账号交易担保具体怎么操作？
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        买卖双方联系我方后，我们会指导卖家提供账号完整信息截图，核实账号价值。买家付款托管后，卖家移交账号，买家验号（通常24-48小时），确认无误后我方放款。全程跟踪，防止找回。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        担保费用是多少？由谁承担？
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        费用按交易金额的1%-3%收取，具体看所选套餐。通常由买卖双方协商承担，默认买家承担。大额交易（5000元以上）仅收1%，性价比极高。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        如果交易出现纠纷怎么办？
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        我方会作为仲裁方介入，根据双方提供的证据（聊天记录、截图、录屏等）进行公正裁决。资金在托管期间是冻结的，任何一方无法单方面提取，确保公平公正。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        支持哪些支付方式？
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        支持微信支付、支付宝、银行卡转账等主流支付方式。资金托管账户安全合规，每笔交易均有电子凭证。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系区 -->
+    <section class="section" id="contact">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-tag">CONTACT US</div>
+                <h2 class="section-title">联系<span class="gold">荣耀盾</span></h2>
+                <p class="section-desc">扫描下方二维码或直接添加联系方式，我们随时为您服务</p>
+            </div>
+            <div class="contact-grid">
+                <a href="#" class="contact-card">
+                    <span class="contact-icon">💬</span>
+                    <h4>微信客服</h4>
+                    <p class="highlight">HonorShield_001</p>
+                    <p>主力客服号 · 秒响应</p>
+                </a>
+                <a href="#" class="contact-card">
+                    <span class="contact-icon">🐧</span>
+                    <h4>QQ客服</h4>
+                    <p class="highlight">2880168888</p>
+                    <p>备用客服 · 24小时在线</p>
+                </a>
+                <a href="#" class="contact-card">
+                    <span class="contact-icon">📧</span>
+                    <h4>电子邮箱</h4>
+                    <p class="highlight">service@honorshield.cn</p>
+                    <p>商务合作 / 投诉建议</p>
+                </a>
+                <a href="#" class="contact-card">
+                    <span class="contact-icon">⏰</span>
+                    <h4>服务时间</h4>
+                    <p class="highlight">7×24小时</p>
+                    <p>全年无休 · 节假日照常</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>© 2026 <span class="gold">荣耀盾</span> 游戏担保工作室 · 版权所有</p>
+            <p style="margin-top:6px; font-size:0.78rem;">专注游戏交易安全 · 诚信为本 · 杜绝诈骗 · 守护每一位玩家的权益</p>
+            <p style="margin-top:4px; font-size:0.7rem; color:#555;">本页面为静态展示页，联系方式为示例，请根据实际修改</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============ 背景粒子生成 ============
+        (function() {
+            const container = document.getElementById('particles');
+            const colors = ['#d4a853', '#f0d078', '#b8860b', '#c0392b', '#e74c3c', '#f9ca24', '#ff9f43',
+            '#a29bfe'];
+            const particleCount = 40;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 18 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 15) + 's';
+                particle.style.boxShadow = `0 0 ${size*2}px ${particle.style.backgroundColor}`;
+                container.appendChild(particle);
+            }
+        })();
+
+        // ============ 导航栏滚动效果 ============
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 汉堡菜单
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // 点击导航链接关闭菜单
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ============ 数字滚动动画 ============
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            counters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-count'));
+                const isDecimal = target % 1 !== 0;
+                const duration = 2000;
+                const startTime = performance.now();
+                const startVal = 0;
+
+                function update(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    // easeOutExpo
+                    const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                    const current = startVal + (target - startVal) * eased;
+                    counter.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = isDecimal ? target.toFixed(1) : target;
+                    }
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        // Intersection Observer 触发计数
+        const trustSection = document.querySelector('#trust');
+        let countersAnimated = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.4 });
+
+        if (trustSection) {
+            observer.observe(trustSection);
+        }
+        // 也观察hero区域的统计
+        const heroStats = document.querySelector('.hero-stats');
+        let heroCountersAnimated = false;
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !heroCountersAnimated) {
+                    heroCountersAnimated = true;
+                    // hero的计数器也动画
+                    document.querySelectorAll('.hero-stat .stat-number').forEach(counter => {
+                        const target = parseFloat(counter.getAttribute('data-count'));
+                        const isDecimal = target % 1 !== 0;
+                        const duration = 2000;
+                        const startTime = performance.now();
+                        const startVal = 0;
+
+                        function update(now) {
+                            const elapsed = now - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                            const current = startVal + (target - startVal) * eased;
+                            counter.textContent = isDecimal ? current.toFixed(1) : Math.floor(
+                                current);
+                            if (progress < 1) {
+                                requestAnimationFrame(update);
+                            } else {
+                                counter.textContent = isDecimal ? target.toFixed(1) : target;
+                            }
+                        }
+                        requestAnimationFrame(update);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+        if (document.querySelector('.hero-stats')) {
+            heroObserver.observe(document.querySelector('.hero-stats'));
+        }
+
+        // ============ FAQ 折叠 ============
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const wasOpen = item.classList.contains('open');
+                // 关闭所有
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove(
+                    'open'));
+                // 如果之前没打开，则打开
+                if (!wasOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // ============ 平滑滚动（兼容） ============
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const position = target.getBoundingClientRect().top + window.pageYOffset -
+                        offset;
+                    window.scrollTo({ top: position, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ============ 滚动时高亮导航 ============
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        console.log('🛡️  荣耀盾 - 游戏担保工作室 | 页面已就绪');
+        console.log('👑  专注王者荣耀等游戏交易担保，守护每一笔交易');
+    </script>
+</body>
+</html>
